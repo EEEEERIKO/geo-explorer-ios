@@ -1,0 +1,60 @@
+//
+//  APIClient.swift
+//  GeoExplorer
+//
+//  Created by Erik Valencia Cardona on 13/12/26.
+//
+
+import Foundation
+
+struct APIClient {
+    
+    private let session: URLSession
+    private let configuration: APIConfiguration
+    
+    init(
+        session: URLSession = .shared,
+        configuration: APIConfiguration
+    ) {
+        self.session = session
+        self.configuration = configuration
+    }
+    
+    func request<T: Decodable>(
+        from url: URL
+    ) async throws -> T {
+        var request = URLRequest(url: url)
+        
+        request.httpMethod = "GET"
+        
+        request.setValue(
+            configuration.apiKey,
+            forHTTPHeaderField: "X-RapidAPI-Key"
+        )
+        
+        request.setValue(
+            configuration.host,
+            forHTTPHeaderField: "X-RapidAPI-Host"
+        )
+        
+        let (data, response) = try await session.data(
+            for: request
+        )
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw APIError.invalidResponse
+        }
+        
+        guard(200...299).contains(httpResponse.statusCode) else {
+            throw APIError.httpError(
+                statusCode: httpResponse.statusCode
+            )
+        }
+        
+        do {
+            return try JSONDecoder().decode(T.self, from: data)
+        } catch {
+            throw APIError.decodingError(error)
+        }
+    }
+}
