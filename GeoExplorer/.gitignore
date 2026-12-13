@@ -1,0 +1,25 @@
+
+# macOS
+.DS_Store
+
+# Xcode user data
+**/xcuserdata/
+**/*.xcuserstate
+**/*.xccheckout
+**/*.moved-aside
+
+# Build products
+**/DerivedData/
+**/build/
+**/Build/
+
+# Swift Package Manager
+.build/
+
+# Local configuration and API credentials
+Config.xcconfig
+
+# Temporary files
+*.swp
+*.tmp
+*.bak
