@@ -14,6 +14,12 @@ protocol CityRepositoryProtocol {
         offset: Int
     ) async throws -> CitiesPage
     
+    func searchCities(
+        filters: CitySearchFilters,
+        limit: Int,
+        offset: Int
+    ) async throws -> CitiesPage
+    
     func fetchCity(
         id: Int
     ) async throws -> City
