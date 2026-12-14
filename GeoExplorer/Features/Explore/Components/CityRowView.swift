@@ -48,9 +48,7 @@ struct CityRowView: View {
             
             //Nav indicator
             
-            Image(systemName: "chevron.right")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.tertiary)
+            
         }
         .padding(.vertical, 10)
         .contentShape(Rectangle())

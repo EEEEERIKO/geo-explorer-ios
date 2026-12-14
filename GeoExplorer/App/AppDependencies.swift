@@ -36,6 +36,14 @@ struct AppDependencies {
             repository: cityRepository
         )
     }
+    
+    @MainActor
+    func makeCityDetailsViewModel(cityID: Int) -> CityDetailsViewModel {
+        CityDetailsViewModel(
+            cityID: cityID,
+            repository: cityRepository
+        )
+    }
 }
 
 

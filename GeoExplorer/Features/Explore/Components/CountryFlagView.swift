@@ -44,3 +44,9 @@ struct CountryFlagView: View {
             )
     }
 }
+
+
+#Preview{
+    CountryFlagView(countryCode: "ES")
+    
+}

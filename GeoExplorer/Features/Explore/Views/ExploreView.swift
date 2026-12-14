@@ -6,10 +6,16 @@ struct ExploreView: View {
 
     @State private var viewModel: ExploreViewModel
     @State private var searchText = ""
+    
+    private let makeCityDetailsViewModel: (Int) -> CityDetailsViewModel
 
 
-    init(viewModel: ExploreViewModel) {
+    init(
+        viewModel: ExploreViewModel,
+        makeCityDetailsViewModel: @escaping (Int) -> CityDetailsViewModel
+    ) {
         _viewModel = State(initialValue: viewModel)
+        self.makeCityDetailsViewModel = makeCityDetailsViewModel
     }
 
 
@@ -107,10 +113,17 @@ struct ExploreView: View {
         List {
             Section {
                 ForEach(viewModel.cities) { city in
-                    CityRowView(city: city)
-                        .onAppear {
-                            loadMoreIfNeeded(currentCity: city)
-                        }
+                    NavigationLink {
+                        CityDetailsView(
+                            viewModel: makeCityDetailsViewModel(city.id)
+                        )
+                    } label: {
+                        CityRowView(city: city)
+                    }
+                    .buttonStyle(.plain)
+                    .onAppear {
+                        loadMoreIfNeeded(currentCity: city)
+                    }
                 }
 
                 loadingMoreIndicator
@@ -160,70 +173,6 @@ struct ExploreView: View {
     }
 
 
-
-    private var paginationControls: some View {
-        VStack(spacing: 8) {
-            if let errorMessage = viewModel.errorMessage {
-                Text(errorMessage)
-                    .font(.caption)
-                    .foregroundStyle(.red)
-                    .multilineTextAlignment(.center)
-            }
-
-            HStack {
-                Button {
-                    Task {
-                        await viewModel.loadPreviousPage()
-                    }
-                } label: {
-                    Label("Previous", systemImage: "chevron.left")
-                }
-                .disabled(
-                    !viewModel.canGoPrevious ||
-                    viewModel.isLoadingPage
-                )
-
-                Spacer()
-
-                Text(pageInformation)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-
-                Spacer()
-
-                Button {
-                    Task {
-                        await viewModel.loadNextPage()
-                    }
-                } label: {
-                    Label("Next", systemImage: "chevron.right")
-                }
-                .disabled(
-                    !viewModel.canGoNext ||
-                    viewModel.isLoadingPage
-                )
-            }
-
-            if viewModel.isLoadingPage {
-                ProgressView()
-                    .controlSize(.small)
-            }
-        }
-        .padding()
-        .background(.bar)
-    }
-
-    private var pageInformation: String {
-        let start = viewModel.currentOffset + 1
-        let end = min(
-            viewModel.currentOffset + viewModel.cities.count,
-            viewModel.totalCount
-        )
-
-        return "\(start)–\(end) of \(viewModel.totalCount)"
-    }
-
-
     private var loadingView: some View {
         ProgressView("Discovering cities...")
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -260,3 +209,5 @@ struct ExploreView: View {
         }
     }
 }
+
+

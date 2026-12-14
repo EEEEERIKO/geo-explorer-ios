@@ -16,9 +16,11 @@ struct GeoExplorerApp: App {
         WindowGroup {
             TabView {
                 
-                
                 ExploreView(
-                    viewModel: dependencies.makeExploreViewModel()
+                    viewModel: dependencies.makeExploreViewModel(),
+                    makeCityDetailsViewModel: { cityID in
+                        dependencies.makeCityDetailsViewModel(cityID: cityID)
+                    }
                 )
                 .tabItem {
                     Label("Explore", systemImage: "globe")
