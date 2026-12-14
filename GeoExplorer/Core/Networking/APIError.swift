@@ -7,10 +7,27 @@
 
 import Foundation
 
-enum APIError: Error {
+enum APIError: Error, LocalizedError {
     
     case invalidURL
     case invalidResponse
     case httpError(statusCode: Int)
     case decodingError(Error)
+    
+    var errorDescription: String? {
+        switch self {
+        case .invalidURL:
+            return "The API request URL is invalid."
+            
+        case .invalidResponse:
+            return "THe server returned an invalid response."
+            
+        case .httpError(let statusCode):
+            return "The server returned HTTP status code \(statusCode)"
+            
+        case .decodingError(let error) :
+            return "Failed to decode API response: \(error.localizedDescription)"
+        
+        }
+    }
 }

@@ -14,7 +14,9 @@ struct GeoExplorerApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ExploreView(
+                viewModel: dependencies.makeExploreViewModel()
+            )
         }
     }
 }
