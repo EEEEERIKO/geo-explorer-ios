@@ -14,9 +14,33 @@ struct GeoExplorerApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ExploreView(
-                viewModel: dependencies.makeExploreViewModel()
-            )
+            TabView {
+                
+                
+                ExploreView(
+                    viewModel: dependencies.makeExploreViewModel()
+                )
+                .tabItem {
+                    Label("Explore", systemImage: "globe")
+                }
+                
+                FavoritesView()
+                    .tabItem {
+                        Label("Favorites", systemImage: "heart")
+                    }
+                
+                MapView()
+                    .tabItem {
+                        Label("Map", systemImage: "map")
+                    }
+                
+                ProfileView()
+                    .tabItem {
+                        Label("Profile", systemImage: "person.crop.circle")
+                    }
+                
+            }
+            
         }
     }
 }
