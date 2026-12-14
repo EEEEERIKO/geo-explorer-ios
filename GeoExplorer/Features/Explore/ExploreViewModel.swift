@@ -1,3 +1,9 @@
+//
+//  ExploreViewModel.swift
+//  GeoExplorer
+//
+//  Created by Erik Valencia Cardona on 14/12/26.
+//
 
 import Foundation
 import Observation
@@ -19,9 +25,15 @@ final class ExploreViewModel {
     private(set) var currentOffset = 0
     private(set) var totalCount = 0
 
+    // MARK: - Search
+
+    private(set) var searchFilters = CitySearchFilters(
+        sortOption: .populationDescending
+    )
+
     // MARK: - Pagination
 
-    let pageSize = 5
+    let pageSize = 10
 
     private var nextOffset: Int?
     private var previousOffset: Int?
@@ -47,6 +59,27 @@ final class ExploreViewModel {
 
         isLoading = true
         errorMessage = nil
+
+        defer {
+            isLoading = false
+        }
+
+        await fetchPage(offset: 0)
+    }
+
+    func searchCities(filters: CitySearchFilters) async {
+        guard !isLoading, !isLoadingPage else { return }
+
+        searchFilters = filters
+
+        cities = []
+        currentOffset = 0
+        totalCount = 0
+        nextOffset = nil
+        previousOffset = nil
+        errorMessage = nil
+
+        isLoading = true
 
         defer {
             isLoading = false
@@ -92,14 +125,27 @@ final class ExploreViewModel {
         await fetchPage(offset: offset)
     }
 
+    
     private func fetchPage(offset: Int) async {
         do {
-            let page = try await repository.fetchCities(
+            let page = try await repository.searchCities(
+                filters: searchFilters,
                 limit: pageSize,
                 offset: offset
             )
 
-            cities = page.cities
+            if offset == 0 {
+                cities = page.cities
+            } else {
+                let existingIDs = Set(cities.map(\.id))
+
+                let newCities = page.cities.filter {
+                    !existingIDs.contains($0.id)
+                }
+
+                cities.append(contentsOf: newCities)
+            }
+
             currentOffset = page.currentOffset
             totalCount = page.totalCount
             nextOffset = page.nextOffset
@@ -109,4 +155,5 @@ final class ExploreViewModel {
             errorMessage = error.localizedDescription
         }
     }
+
 }

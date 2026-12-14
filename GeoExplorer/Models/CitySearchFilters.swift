@@ -29,17 +29,33 @@ struct CitySearchFilters {
     }
 }
 
-enum CitySortOption {
+enum CitySortOption: String, CaseIterable, Identifiable {
+
     case nameAscending
     case populationDescending
     case elevationDescending
-    
-    var apiValue: String{
+
+    var id: Self {
+        self
+    }
+
+    var title: String {
+        switch self {
+        case .nameAscending:
+            return "Name"
+        case .populationDescending:
+            return "Most populated"
+        case .elevationDescending:
+            return "Highest elevation"
+        }
+    }
+
+    var apiValue: String {
         switch self {
         case .nameAscending:
             return "name"
         case .populationDescending:
-            return "-pupulation"
+            return "-population"
         case .elevationDescending:
             return "-elevation"
         }
