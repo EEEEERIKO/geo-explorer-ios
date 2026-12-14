@@ -1,0 +1,65 @@
+//
+//  MockCityRepository.swift
+//  GeoExplorer
+//
+//  Created by Erik Valencia Cardona on 14/12/26.
+//
+
+import Foundation
+@testable import GeoExplorer
+
+actor MockCityRepository: CityRepositoryProtocol {
+    
+    private var pages: [Int: CitiesPage] = [:]
+    private var cityDetails: [Int: City] = [:]
+    
+    private var shouldThrowError = false
+    
+    private(set) var requestedOffsets: [Int] = []
+    private(set) var requestedCityIDs: [Int] = []
+    
+    func setPage(_ page: CitiesPage, for offset: Int) {
+        pages[offset] = page
+    }
+    
+    func setCity(_ city: City, for id: Int) {
+        cityDetails[id] = city
+    }
+    
+    func setError(_ shouldThrow: Bool) {
+        shouldThrowError = shouldThrow
+    }
+    
+    func fetchCities(
+        limit: Int,
+        offset: Int
+    ) async throws -> CitiesPage {
+        
+        requestedOffsets.append(offset)
+        
+        if shouldThrowError {
+            throw APIError.httpError(statusCode: 500)
+        }
+        
+        guard let page = pages[offset] else {
+            throw APIError.httpError(statusCode: 404)
+        }
+        
+        return page
+    }
+    
+    func fetchCity(id: Int) async throws -> City {
+        
+        requestedCityIDs.append(id)
+        
+        if shouldThrowError {
+            throw APIError.httpError(statusCode: 500)
+        }
+        
+        guard let city = cityDetails[id] else {
+            throw APIError.httpError(statusCode: 404)
+        }
+        
+        return city
+    }
+}

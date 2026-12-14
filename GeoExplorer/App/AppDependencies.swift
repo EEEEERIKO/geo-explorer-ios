@@ -28,4 +28,14 @@ struct AppDependencies {
         
         self.cityRepository = cityRepository
     }
+    
+    
+    @MainActor
+    func makeExploreViewModel() -> ExploreViewModel {
+        ExploreViewModel(
+            repository: cityRepository
+        )
+    }
 }
+
+
