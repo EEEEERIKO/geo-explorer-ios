@@ -27,7 +27,12 @@ struct GeoExplorerApp: App {
                     Label("Explore", systemImage: "globe")
                 }
                 
-                FavoritesView()
+                FavoritesView(
+                    favoritesStore: dependencies.favoritesStore,
+                    makeCityDetailsViewModel: { cityID in
+                        dependencies.makeCityDetailsViewModel(cityID: cityID)
+                    }
+                )
                     .tabItem {
                         Label("Favorites", systemImage: "heart")
                     }

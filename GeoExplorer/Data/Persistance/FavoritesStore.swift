@@ -36,7 +36,7 @@ final class FavoritesStore {
         saveFavorites()
     }
     
-    func removeFavorites(_ city: City) {
+    func removeFavorite(_ city: City) {
         favorites.removeAll { $0.id == city.id }
         saveFavorites()
     }
