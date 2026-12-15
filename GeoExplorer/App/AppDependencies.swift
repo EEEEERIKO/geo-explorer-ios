@@ -47,6 +47,10 @@ struct AppDependencies {
             repository: cityRepository
         )
     }
+    
+    func makeMapViewModel() -> MapViewModel {
+        MapViewModel(repository: cityRepository)
+    }
 }
 
 
