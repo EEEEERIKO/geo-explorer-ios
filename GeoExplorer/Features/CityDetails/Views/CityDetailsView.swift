@@ -11,8 +11,11 @@ struct CityDetailsView: View {
     
     @State private var viewModel: CityDetailsViewModel
     
-    init(viewModel: CityDetailsViewModel) {
+    private let favoritesStore: FavoritesStore
+    
+    init(viewModel: CityDetailsViewModel, favoritesStore: FavoritesStore) {
         _viewModel = State(initialValue: viewModel)
+        self.favoritesStore = favoritesStore
     }
     
     var body: some View {
@@ -31,6 +34,32 @@ struct CityDetailsView: View {
         }
         .navigationTitle("City Details")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                if let city = viewModel.city {
+                    Button {
+                        favoritesStore.toggleFavorites(city)
+                    } label: {
+                        Image(
+                            systemName: favoritesStore.isFavorite(city)
+                            ? "heart.fill"
+                            : "heart"
+                        )
+                        .foregroundStyle(
+                            favoritesStore.isFavorite(city)
+                            ? .red
+                            : .primary
+                        )
+                        .font(.title3)
+                    }
+                    .accessibilityLabel(
+                        favoritesStore.isFavorite(city)
+                        ? "Remove from favorites"
+                        : "Add to favorites"
+                    )
+                }
+            }
+        }
         .task {
             await viewModel.loadCityDetails()
         }
@@ -143,7 +172,7 @@ struct CityDetailsView: View {
         }
         
         let scalars = countryCode.uppercased().unicodeScalars.compactMap{
-            UnicodeScalar(1237397 + $0.value)
+            UnicodeScalar(127397 + $0.value)
         }
         
         return String(String.UnicodeScalarView(scalars))
@@ -155,7 +184,7 @@ struct CityDetailsView: View {
         ContentUnavailableView {
             Label (
                 "Unable to load city",
-                systemImage: "exlamationmark.triagle"
+                systemImage: "exclamationmark.triangle"
             )
         } description: {
             Text(message)

@@ -18,6 +18,7 @@ struct GeoExplorerApp: App {
                 
                 ExploreView(
                     viewModel: dependencies.makeExploreViewModel(),
+                    favoritesStore: dependencies.favoritesStore,
                     makeCityDetailsViewModel: { cityID in
                         dependencies.makeCityDetailsViewModel(cityID: cityID)
                     }

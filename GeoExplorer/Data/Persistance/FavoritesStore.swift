@@ -26,7 +26,7 @@ final class FavoritesStore {
         favorites.contains {$0.id == city.id}
     }
     
-    func toggleFavorite(_ city: City) {
+    func toggleFavorites(_ city: City) {
         if isFavorite(city) {
             favorites.removeAll {$0.id == city.id}
         } else {

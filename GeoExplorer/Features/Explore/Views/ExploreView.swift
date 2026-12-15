@@ -5,6 +5,7 @@ struct ExploreView: View {
 
 
     @State private var viewModel: ExploreViewModel
+    @State private var favoritesStore: FavoritesStore
     @State private var searchText = ""
     
     private let makeCityDetailsViewModel: (Int) -> CityDetailsViewModel
@@ -12,9 +13,11 @@ struct ExploreView: View {
 
     init(
         viewModel: ExploreViewModel,
+        favoritesStore: FavoritesStore,
         makeCityDetailsViewModel: @escaping (Int) -> CityDetailsViewModel
     ) {
         _viewModel = State(initialValue: viewModel)
+        _favoritesStore = State(initialValue: favoritesStore)
         self.makeCityDetailsViewModel = makeCityDetailsViewModel
     }
 
@@ -112,33 +115,35 @@ struct ExploreView: View {
     private var citiesList: some View {
         List {
             Section {
+                
                 ForEach(viewModel.cities) { city in
                     NavigationLink {
                         CityDetailsView(
-                            viewModel: makeCityDetailsViewModel(city.id)
+                            viewModel: makeCityDetailsViewModel(city.id),
+                            favoritesStore: favoritesStore
                         )
                     } label: {
                         CityRowView(city: city)
                     }
                     .buttonStyle(.plain)
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button {
+                            favoritesStore.toggleFavorites(city)
+                        } label: {
+                            Label(
+                                favoritesStore.isFavorite(city) ? "Remove" : "Favorite",
+                                systemImage: favoritesStore.isFavorite(city)
+                                ? "heart.slash"
+                                : "heart.fill"
+                            )
+                        }
+                        .tint(
+                            favoritesStore.isFavorite(city) ? .gray : .red
+                        )
+                    }
                     .onAppear {
                         loadMoreIfNeeded(currentCity: city)
                     }
-                }
-
-                loadingMoreIndicator
-
-            } header: {
-                HStack {
-                    Text(
-                        searchText.isEmpty
-                            ? "Popular cities"
-                            : "Search results"
-                    )
-
-                    Spacer()
-
-                    Text("\(viewModel.totalCount.formatted()) cities")
                 }
             }
         }
