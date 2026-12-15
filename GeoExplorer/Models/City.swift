@@ -5,7 +5,7 @@
 //  Created by Erik Valencia Cardona on 13/12/26.
 //
 
-struct City: Identifiable {
+struct City: Identifiable, Codable {
     let id: Int
     let name: String
     let country: String?

@@ -7,9 +7,11 @@
 
 import Foundation
 
+@MainActor
 struct AppDependencies {
     
     let cityRepository: any CityRepositoryProtocol
+    let favoritesStore: FavoritesStore
     
     init() {
         let configuration = APIConfiguration()
@@ -27,6 +29,7 @@ struct AppDependencies {
         )
         
         self.cityRepository = cityRepository
+        self.favoritesStore = FavoritesStore()
     }
     
     
