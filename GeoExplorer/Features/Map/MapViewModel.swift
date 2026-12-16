@@ -32,8 +32,6 @@ final class MapViewModel {
     private(set) var nearestCity: City?
     private(set) var nearestCityDistance: CLLocationDistance?
     
-    //temporary
-    private(set) var debugMessage = ""
     
     init(repository: any CityRepositoryProtocol) {
         self.repository = repository
@@ -84,13 +82,7 @@ final class MapViewModel {
                 let calculatedRadius = calculateSearchRadius(for: region)
                 let radius = min(calculatedRadius, 100)
 
-                debugMessage = """
-                Searching...
-                Radius: \(radius) km
-                Center: \(region.center.latitude), \(region.center.longitude)
-                Latitude span: \(region.span.latitudeDelta)
-                Longitude span: \(region.span.longitudeDelta)
-                """
+                
 
                 let page = try await repository.fetchNearbyCities(
                     latitude: region.center.latitude,
@@ -112,14 +104,7 @@ final class MapViewModel {
                     from: region.center
                 )
 
-                debugMessage = """
-                API cities: \(apiCities.count)
-                Visible cities: \(filteredCities.count)
-                Radius: \(radius) km
-                Center: \(region.center.latitude), \(region.center.longitude)
-                Latitude span: \(region.span.latitudeDelta)
-                Longitude span: \(region.span.longitudeDelta)
-                """
+                
 
                 updateCachedCities(
                     with: sortedCities,
@@ -137,7 +122,7 @@ final class MapViewModel {
                 }
 
                 errorMessage = error.localizedDescription
-                debugMessage = "Request failed: \(error.localizedDescription)"
+                
             }
         }
     }
@@ -154,16 +139,26 @@ final class MapViewModel {
             longitude: region.center.longitude
         )
 
-        let citiesWithCoordinates = cities.filter {
-            $0.latitude != nil && $0.longitude != nil
-        }
+        let closestCity = cities
+            .filter { $0.latitude != nil && $0.longitude != nil }
+            .min { first, second in
+                let firstLocation = CLLocation(
+                    latitude: first.latitude!,
+                    longitude: first.longitude!
+                )
 
-        guard let closestCity = sortCitiesByDistance(
-            citiesWithCoordinates,
-            from: region.center
-        ).first,
-        let latitude = closestCity.latitude,
-        let longitude = closestCity.longitude else {
+                let secondLocation = CLLocation(
+                    latitude: second.latitude!,
+                    longitude: second.longitude!
+                )
+
+                return center.distance(from: firstLocation) <
+                    center.distance(from: secondLocation)
+            }
+
+        guard let closestCity,
+              let latitude = closestCity.latitude,
+              let longitude = closestCity.longitude else {
             nearestCity = nil
             nearestCityDistance = nil
             return
@@ -239,7 +234,12 @@ final class MapViewModel {
         _ cities: [City],
         from coordinate: CLLocationCoordinate2D
     ) -> [City] {
-        cities.sorted { first, second in
+        let center = CLLocation(
+            latitude: coordinate.latitude,
+            longitude: coordinate.longitude
+        )
+
+        return cities.sorted { first, second in
             guard
                 let firstLatitude = first.latitude,
                 let firstLongitude = first.longitude,
@@ -259,13 +259,8 @@ final class MapViewModel {
                 longitude: secondLongitude
             )
 
-            let center = CLLocation(
-                latitude: coordinate.latitude,
-                longitude: coordinate.longitude
-            )
-
             return center.distance(from: firstLocation) <
-                   center.distance(from: secondLocation)
+                center.distance(from: secondLocation)
         }
     }
     
@@ -288,8 +283,10 @@ final class MapViewModel {
             inside: visibleRegion
         )
 
-        let otherCities = allCities.filter { city in
-            !visibleCities.contains { $0.id == city.id }
+        let visibleIDs = Set(visibleCities.map(\.id))
+
+        let otherCities = allCities.filter {
+            !visibleIDs.contains($0.id)
         }
 
         cities = Array(

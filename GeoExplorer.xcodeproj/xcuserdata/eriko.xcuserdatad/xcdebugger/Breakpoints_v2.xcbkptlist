@@ -14,9 +14,9 @@
             filePath = "GeoExplorer/Features/Map/MapViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "181"
-            endingLineNumber = "181"
-            landmarkName = "calculateSearchRadius(for:)"
+            startingLineNumber = "176"
+            endingLineNumber = "176"
+            landmarkName = "filterCities(_:inside:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

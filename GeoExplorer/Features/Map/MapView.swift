@@ -13,7 +13,6 @@ struct MapView: View {
     //dependencies
     
     @State private var viewModel: MapViewModel
-    @State private var visibleRegion: MKCoordinateRegion?
     @State private var visiblePinIDs: Set<Int> = []
     @State private var pendingPinIDs: [Int] = []
     @State private var isAnimatingPins = false
@@ -84,9 +83,7 @@ struct MapView: View {
             enqueueNewPins()
         }
         .onMapCameraChange(frequency: .onEnd) { context in
-            let region = context.region
-            visibleRegion = region
-            viewModel.loadCities(in: region)
+            viewModel.loadCities(in: context.region)
         }
         .overlay(alignment: .top) {
             nearestCityCard
@@ -95,101 +92,86 @@ struct MapView: View {
         }
     }
     
+    
     private var nearestCityCard: some View {
         Group {
             if let city = viewModel.nearestCity {
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        Label(
-                            "CLOSEST CITY",
-                            systemImage: "location.fill"
-                        )
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
-
-                        Spacer()
-
-                        Image(systemName: "arrow.up.right")
-                            .font(.caption.weight(.semibold))
+                NavigationLink(value: city.id) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack {
+                            Label(
+                                "CLOSEST CITY",
+                                systemImage: "location.fill"
+                            )
+                            .font(.caption2.weight(.semibold))
                             .foregroundStyle(.secondary)
+
+                            Spacer()
+
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                        }
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(city.name)
+                                .font(.title3.weight(.bold))
+                                .foregroundStyle(.primary)
+
+                            Text(
+                                [city.region, city.country]
+                                    .compactMap { $0 }
+                                    .joined(separator: ", ")
+                            )
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        }
+
+                        Divider()
+
+                        HStack {
+                            Label(
+                                formattedDistance(
+                                    viewModel.nearestCityDistance
+                                ),
+                                systemImage: "location"
+                            )
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.secondary)
+
+                            Spacer()
+
+                            Text("View details")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tint)
+                        }
                     }
-
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(city.name)
-                            .font(.title3.weight(.bold))
-                            .foregroundStyle(.primary)
-
-                        Text(
-                            [city.region, city.country]
-                                .compactMap { $0 }
-                                .joined(separator: ", ")
-                        )
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        .regularMaterial,
+                        in: RoundedRectangle(cornerRadius: 18)
+                    )
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 18)
+                            .strokeBorder(
+                                .white.opacity(0.25),
+                                lineWidth: 1
+                            )
                     }
-
-                    Divider()
-
-                    HStack {
-                        Label(
-                            formattedDistance(
-                                viewModel.nearestCityDistance
-                            ),
-                            systemImage: "location"
-                        )
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
-
-                        Spacer()
-
-                        Text("View details")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.tint)
-                    }
+                    .shadow(
+                        color: .black.opacity(0.10),
+                        radius: 12,
+                        y: 4
+                    )
+                    .contentShape(RoundedRectangle(cornerRadius: 18))
                 }
-                .padding(14)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 18)
-                        .strokeBorder(.white.opacity(0.25), lineWidth: 1)
-                }
-                .shadow(color: .black.opacity(0.10), radius: 12, y: 4)
-                .contentShape(RoundedRectangle(cornerRadius: 18))
-                .onTapGesture {
-                    // La navegación se implementará en el siguiente paso.
-                }
+                .buttonStyle(.plain)
             }
         }
     }
     
-    private var emptyView: some View {
-        ContentUnavailableView (
-            "No location available",
-            systemImage: "map",
-            description: Text(
-                "There are no cities with available coordinates."
-            )
-        )
-    }
     
-    private func errorView(message: String) -> some View {
-        ContentUnavailableView {
-            Label(
-                "Unable to load map",
-                systemImage: "exclamationmark.triangle"
-            )
-        } description: {
-            Text(message)
-        } actions: {
-            Button("Try again") {
-                if let region = visibleRegion {
-                    viewModel.loadCities(in: region)
-                }
-            }
-            .buttonStyle(.borderedProminent)
-        }
-    }
     
     @MainActor
     private func enqueueNewPins() {
