@@ -23,4 +23,12 @@ protocol CityRepositoryProtocol {
     func fetchCity(
         id: Int
     ) async throws -> City
+    
+    func fetchNearbyCities(
+        latitude: Double,
+        longitude: Double,
+        radius: Int,
+        limit: Int,
+        offset: Int
+    ) async throws -> CitiesPage
 }

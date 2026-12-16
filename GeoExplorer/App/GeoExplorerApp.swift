@@ -37,7 +37,12 @@ struct GeoExplorerApp: App {
                         Label("Favorites", systemImage: "heart")
                     }
                 
-                MapView()
+                MapView(
+                    viewModel: dependencies.makeMapViewModel(),
+                    favoritesStore: dependencies.favoritesStore,
+                    makeCityDetailsViewModel: { cityID in
+                        dependencies.makeCityDetailsViewModel(cityID: cityID)}
+                )
                     .tabItem {
                         Label("Map", systemImage: "map")
                     }

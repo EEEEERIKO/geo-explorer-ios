@@ -25,28 +25,37 @@ protocol GeoDBServiceProtocol {
     func fetchCity(
         id: Int
     ) async throws -> APIResponse<CityDTO>
+    
+    func fetchNearbyCities(
+        latitude: Double,
+        longitude: Double,
+        radius: Int,
+        limit: Int,
+        offset: Int
+    ) async throws -> APIResponse<[CityDTO]>
+    
 }
 
 // MARK: - GeoDB Service
 
 struct GeoDBService: GeoDBServiceProtocol {
 
-    // MARK: - Dependencies
+    // Dependencies
 
     private let apiClient: APIClient
 
-    // MARK: - Configuration
+    //Configuration
 
     private let baseURL = "https://wft-geo-db.p.rapidapi.com"
     private let citiesPath = "/v1/geo/cities"
 
-    // MARK: - Initialization
+    //Initialization
 
     init(apiClient: APIClient) {
         self.apiClient = apiClient
     }
 
-    // MARK: - Fetch Cities
+    // Fetch Cities
 
     func fetchCities(
         limit: Int,
@@ -125,7 +134,7 @@ struct GeoDBService: GeoDBServiceProtocol {
         return try await apiClient.request(from: url)
     }
 
-    // MARK: - Fetch City Details
+    // Fetch City Details
 
     func fetchCity(
         id: Int
@@ -139,4 +148,42 @@ struct GeoDBService: GeoDBServiceProtocol {
 
         return try await apiClient.request(from: url)
     }
+    
+    func fetchNearbyCities(
+        latitude: Double,
+        longitude: Double,
+        radius: Int,
+        limit: Int,
+        offset: Int
+    ) async throws -> APIResponse<[CityDTO]> {
+        
+        let locationID = String(
+            format: "%+.6f%+.6f",
+            locale: Locale(identifier: "en_US_POSIX"),
+            latitude,
+            longitude
+        )
+        
+        let path =  "/v1/geo/locations/\(locationID)/nearbyCities"
+        
+        var components = URLComponents(
+            string: baseURL + path
+        )
+        
+        components?.queryItems = [
+            URLQueryItem(name: "radius", value: String(radius)),
+            URLQueryItem(name: "distanceUnit", value: "KM"),
+            URLQueryItem(name: "limit", value: String(limit)),
+            URLQueryItem(name: "offset", value: String(offset)),
+            URLQueryItem(name: "sort", value: "-population")
+        ]
+        
+        guard let url = components?.url else {
+            throw APIError.invalidURL
+        }
+        
+        return try await apiClient.request(from: url)
+    }
+    
+    
 }

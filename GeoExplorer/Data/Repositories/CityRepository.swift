@@ -92,7 +92,7 @@ struct CityRepository: CityRepositoryProtocol {
         )
     }
 
-    // MARK: - Pagination
+    // Pagination
 
     private func extractOffset(
         from links: [PaginationLink]?,
@@ -110,5 +110,28 @@ struct CityRepository: CityRepositoryProtocol {
         return components?.queryItems?
             .first(where: { $0.name == "offset" })
             .flatMap { Int($0.value ?? "") }
+    }
+    
+    func fetchNearbyCities(
+        latitude: Double,
+        longitude: Double,
+        radius: Int,
+        limit: Int,
+        offset: Int
+    ) async throws -> CitiesPage {
+        
+        let response = try await service.fetchNearbyCities(
+            latitude: latitude,
+            longitude: longitude,
+            radius: radius,
+            limit: limit,
+            offset: offset
+        )
+        
+        return mapToDomain(
+            response: response,
+            limit: limit,
+            offset: offset
+        )
     }
 }
