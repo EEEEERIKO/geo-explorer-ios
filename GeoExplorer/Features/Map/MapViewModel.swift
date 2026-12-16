@@ -41,18 +41,16 @@ final class MapViewModel {
         
         currentRegion = region
         updateNearestCity()
-        
+
+        searchTask?.cancel()
+        isLoading = false
+
+        let requestID = UUID()
+        currentRequestID = requestID
+
         guard shouldSearchNewLocation(region) else {
             return
         }
-
-        
-        searchTask?.cancel()
-
-        let requestID = UUID()
-        
-        
-        currentRequestID = requestID
         
         
         searchTask = Task { [weak self] in
@@ -91,6 +89,11 @@ final class MapViewModel {
                     limit: pageSize,
                     offset: 0
                 )
+                
+                guard !Task.isCancelled,
+                      currentRequestID == requestID else {
+                    return
+                }
 
                 let apiCities = page.cities
 
@@ -140,37 +143,32 @@ final class MapViewModel {
         )
 
         let closestCity = cities
-            .filter { $0.latitude != nil && $0.longitude != nil }
+            .compactMap { city -> (city: City, location: CLLocation)? in
+                guard let latitude = city.latitude,
+                      let longitude = city.longitude else {
+                    return nil
+                }
+
+                let location = CLLocation(
+                    latitude: latitude,
+                    longitude: longitude
+                )
+
+                return (city, location)
+            }
             .min { first, second in
-                let firstLocation = CLLocation(
-                    latitude: first.latitude!,
-                    longitude: first.longitude!
-                )
-
-                let secondLocation = CLLocation(
-                    latitude: second.latitude!,
-                    longitude: second.longitude!
-                )
-
-                return center.distance(from: firstLocation) <
-                    center.distance(from: secondLocation)
+                center.distance(from: first.location) <
+                center.distance(from: second.location)
             }
 
-        guard let closestCity,
-              let latitude = closestCity.latitude,
-              let longitude = closestCity.longitude else {
+        guard let closestCity else {
             nearestCity = nil
             nearestCityDistance = nil
             return
         }
 
-        let location = CLLocation(
-            latitude: latitude,
-            longitude: longitude
-        )
-
-        nearestCity = closestCity
-        nearestCityDistance = center.distance(from: location)
+        nearestCity = closestCity.city
+        nearestCityDistance = center.distance(from: closestCity.location)
     }
     
     private func calculateSearchRadius(

@@ -158,7 +158,7 @@ struct GeoDBService: GeoDBServiceProtocol {
     ) async throws -> APIResponse<[CityDTO]> {
         
         let locationID = String(
-            format: "%+.6f%+.6f",
+            format: "%.6f%+.6f",
             locale: Locale(identifier: "en_US_POSIX"),
             latitude,
             longitude

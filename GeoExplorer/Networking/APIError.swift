@@ -20,7 +20,7 @@ enum APIError: Error, LocalizedError {
             return "The API request URL is invalid."
             
         case .invalidResponse:
-            return "THe server returned an invalid response."
+            return "The server returned an invalid response."
             
         case .httpError(let statusCode):
             return "The server returned HTTP status code \(statusCode)"

@@ -18,6 +18,9 @@ actor MockCityRepository: CityRepositoryProtocol {
     private(set) var requestedOffsets: [Int] = []
     private(set) var requestedCityIDs: [Int] = []
     
+    private(set) var requestedNearbyCoordinates: [(latitude: Double, longitude: Double)] = []
+    private(set) var requestedRadii: [Int] = []
+    
     func setPage(_ page: CitiesPage, for offset: Int) {
         pages[offset] = page
     }
@@ -79,7 +82,16 @@ actor MockCityRepository: CityRepositoryProtocol {
         limit: Int,
         offset: Int
     ) async throws -> CitiesPage {
-        try await fetchCities(limit: limit, offset: offset)
+
+        requestedNearbyCoordinates.append(
+            (latitude: latitude, longitude: longitude)
+        )
+        requestedRadii.append(radius)
+
+        return try await fetchCities(
+            limit: limit,
+            offset: offset
+        )
     }
 
 }

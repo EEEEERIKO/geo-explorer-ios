@@ -247,16 +247,23 @@
         }
       }
     },
-    "Loading city details..." : {
-
-    },
-    "Loading city detaisl..." : {
-      "extractionState" : "stale",
+    "Loading city details.." : {
+      "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando detalles de la ciudad"
+          }
+        }
+      }
+    },
+    "Loading city details..." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading city details…"
           }
         }
       }

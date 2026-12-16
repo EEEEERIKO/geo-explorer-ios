@@ -46,13 +46,10 @@ struct APIClient {
             throw APIError.invalidResponse
         }
         
-        if !(200...299).contains(httpResponse.statusCode) {
-            let responseBody = String(
-                data: data,
-                encoding: .utf8
-            ) ?? "Unable to decode response"
-
-            
+        guard (200...299).contains(httpResponse.statusCode) else {
+            throw APIError.httpError(
+                statusCode: httpResponse.statusCode
+            )
         }
         
         
