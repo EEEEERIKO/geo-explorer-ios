@@ -40,10 +40,7 @@ struct APIClient {
         let (data, response) = try await session.data(
             for: request
         )
-        print("========== API REQUEST ==========")
-        print("URL: \(url.absoluteString)")
-        print("Method: GET")
-        print("=================================")
+        
         
         guard let httpResponse = response as? HTTPURLResponse else {
             throw APIError.invalidResponse
@@ -55,16 +52,9 @@ struct APIClient {
                 encoding: .utf8
             ) ?? "Unable to decode response"
 
-            print("========== API ERROR ==========")
-            print("Status: \(httpResponse.statusCode)")
-            print("Body: \(responseBody)")
-            print("===============================")
+            
         }
         
-        print("========== API RESPONSE ==========")
-        print("Status Code: \(httpResponse.statusCode)")
-        print("URL: \(httpResponse.url?.absoluteString ?? "Unknown")")
-        print("==================================")
         
         do {
             return try JSONDecoder().decode(T.self, from: data)

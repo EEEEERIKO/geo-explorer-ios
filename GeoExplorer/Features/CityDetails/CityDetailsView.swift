@@ -21,7 +21,7 @@ struct CityDetailsView: View {
     var body: some View {
         Group  {
             if viewModel.isLoading {
-                ProgressView("Loading city detaisl...")
+                ProgressView("Loading city details...")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let errorMessage = viewModel.errorMessage {
                 errorView(message: errorMessage)

@@ -62,4 +62,24 @@ actor MockCityRepository: CityRepositoryProtocol {
         
         return city
     }
+
+    
+    func searchCities(
+        filters: CitySearchFilters,
+        limit: Int,
+        offset: Int
+    ) async throws -> CitiesPage {
+        try await fetchCities(limit: limit, offset: offset)
+    }
+
+    func fetchNearbyCities(
+        latitude: Double,
+        longitude: Double,
+        radius: Int,
+        limit: Int,
+        offset: Int
+    ) async throws -> CitiesPage {
+        try await fetchCities(limit: limit, offset: offset)
+    }
+
 }

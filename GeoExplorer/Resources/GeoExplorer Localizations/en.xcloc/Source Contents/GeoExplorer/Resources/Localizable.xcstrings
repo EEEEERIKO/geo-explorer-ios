@@ -1,0 +1,178 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ / %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "%@ PLACES" : {
+
+    },
+    "%lld" : {
+
+    },
+    "01" : {
+
+    },
+    "A COLLECTION OF PLACES AND MEMORIES." : {
+
+    },
+    "A WORLD" : {
+
+    },
+    "Add to favorites" : {
+
+    },
+    "BEYOND THE" : {
+
+    },
+    "called home." : {
+
+    },
+    "City Details" : {
+
+    },
+    "Clear search" : {
+
+    },
+    "CLOSEST CITY" : {
+
+    },
+    "DISCOVER PLACES, ONE CITY AT A TIME." : {
+
+    },
+    "Discovering cities..." : {
+
+    },
+    "ERIK VALENCIA" : {
+
+    },
+    "Explore" : {
+
+    },
+    "EXPLORE" : {
+
+    },
+    "Favorite" : {
+
+    },
+    "Favorites" : {
+
+    },
+    "General Information" : {
+
+    },
+    "GEOEXPLORER®" : {
+
+    },
+    "Geographic Information" : {
+
+    },
+    "IN PROGRESS." : {
+
+    },
+    "Loading cities..." : {
+
+    },
+    "Loading city detaisl..." : {
+
+    },
+    "Map" : {
+
+    },
+    "MAP." : {
+
+    },
+    "Next" : {
+
+    },
+    "No cities found" : {
+
+    },
+    "No favorites yet" : {
+
+    },
+    "PAGE" : {
+
+    },
+    "PASSIONATE TRAVELER" : {
+
+    },
+    "PLACES I'VE" : {
+
+    },
+    "POP. %@" : {
+
+    },
+    "POPULAR CITIES" : {
+
+    },
+    "Portrait of Erik Valencia" : {
+
+    },
+    "Previous" : {
+
+    },
+    "Profile" : {
+
+    },
+    "PROFILE" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove from favorites" : {
+
+    },
+    "Save cities while exploring the world and they will apear here." : {
+
+    },
+    "Saved cities" : {
+
+    },
+    "SCROLL TO DISCOVER" : {
+
+    },
+    "Search cities" : {
+
+    },
+    "Search cities..." : {
+
+    },
+    "SEARCH RESULTS" : {
+
+    },
+    "Something went wrong" : {
+
+    },
+    "THE WORLD." : {
+
+    },
+    "THINGS THAT INSPIRE ME." : {
+
+    },
+    "Try again" : {
+
+    },
+    "Try searching for another city." : {
+
+    },
+    "Unable to load city" : {
+
+    },
+    "View %@ details" : {
+
+    },
+    "View details" : {
+
+    }
+  },
+  "version" : "1.3"
+}

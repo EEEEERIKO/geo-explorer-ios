@@ -5,75 +5,61 @@
 //  Created by Erik Valencia Cardona on 14/12/26.
 //
 
+
 import SwiftUI
 
-
 struct CityRowView: View {
-    
-    // properties
-    
+
     let city: City
-    
+    let number: Int
+
     var body: some View {
-        HStack(spacing: 12) {
-            
-            countryIndicator
-            
+        HStack(alignment: .center, spacing: 16) {
+
+            Text(number.formatted(
+                .number.precision(.integerLength(2))
+            ))
+            .font(.system(size: 25, weight: .light))
+            .foregroundStyle(.secondary)
+            .frame(width: 32, alignment: .leading)
+
+            // Country flag emoji
+            CountryFlagView(countryCode: city.countryCode)
+
             VStack(alignment: .leading, spacing: 5) {
-                
+
                 Text(city.name)
-                    .font(.headline)
+                    .font(.system(size: 17, weight: .bold))
+                    .tracking(-0.4)
                     .foregroundStyle(.primary)
-                
-                HStack(spacing: 4) {
-                    if let country = city.country {
-                        Text(country)
-                    }
-                    
-                    if let region = city.region {
-                        Text(".")
-                        Text(region)
-                    }
-                }
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                
+
+                Text(locationDescription)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+
                 if let population = city.population {
-                    Text("Population: \(population.formatted())")
-                        .font(.caption)
+                    Text("POP. \(population.formatted())")
+                        .font(.system(size: 9, weight: .semibold))
+                        .tracking(0.8)
                         .foregroundStyle(.secondary)
+                        .padding(.top, 3)
                 }
             }
-            Spacer()
-            
-            //Nav indicator
-            
-            
+
+
         }
-        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
-        
     }
-    
-    //subview
-    private var countryIndicator: some View {
-        CountryFlagView(countryCode: city.countryCode)
+
+    private var locationDescription: String {
+        [
+            city.country,
+            city.region
+        ]
+        .compactMap { $0 }
+        .joined(separator: " · ")
     }
 }
 
-
-#Preview {
-    CityRowView( city: City(
-        id: 235,
-        name: "Andorra la Vella",
-        country: "Andorra",
-        countryCode: "AD",
-        region: "Andorra la Vella",
-        latitude: 42.507,
-        longitude: 1.522,
-        population: 24042,
-        elevationMeters: nil,
-        timezone: nil,
-        isDeleted: false
-    ))
-}

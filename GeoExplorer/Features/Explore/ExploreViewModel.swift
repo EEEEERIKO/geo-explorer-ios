@@ -126,6 +126,7 @@ final class ExploreViewModel {
     }
 
     
+    
     private func fetchPage(offset: Int) async {
         do {
             let page = try await repository.searchCities(
@@ -134,17 +135,8 @@ final class ExploreViewModel {
                 offset: offset
             )
 
-            if offset == 0 {
-                cities = page.cities
-            } else {
-                let existingIDs = Set(cities.map(\.id))
-
-                let newCities = page.cities.filter {
-                    !existingIDs.contains($0.id)
-                }
-
-                cities.append(contentsOf: newCities)
-            }
+            // Replace the current page instead of appending results.
+            cities = page.cities
 
             currentOffset = page.currentOffset
             totalCount = page.totalCount
@@ -155,5 +147,6 @@ final class ExploreViewModel {
             errorMessage = error.localizedDescription
         }
     }
+
 
 }

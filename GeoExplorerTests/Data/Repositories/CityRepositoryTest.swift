@@ -9,24 +9,44 @@ import XCTest
 
 @testable import GeoExplorer
 
+
 final class MockGeoDBService: GeoDBServiceProtocol {
-    
+
     var citiesResponse: APIResponse<[CityDTO]>!
     var cityResponse: APIResponse<CityDTO>!
-    
+
     func fetchCities(
         limit: Int,
-        offset: Int,
+        offset: Int
     ) async throws -> APIResponse<[CityDTO]> {
         return citiesResponse
     }
-    
+
+    func fetchCities(
+        filters: CitySearchFilters,
+        limit: Int,
+        offset: Int
+    ) async throws -> APIResponse<[CityDTO]> {
+        return citiesResponse
+    }
+
     func fetchCity(
         id: Int
     ) async throws -> APIResponse<CityDTO> {
         return cityResponse
     }
+
+    func fetchNearbyCities(
+        latitude: Double,
+        longitude: Double,
+        radius: Int,
+        limit: Int,
+        offset: Int
+    ) async throws -> APIResponse<[CityDTO]> {
+        return citiesResponse
+    }
 }
+
 
 final class CityRepositoryTests: XCTestCase {
 

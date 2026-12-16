@@ -49,7 +49,10 @@ struct FavoritesView: View {
                             favoritesStore: favoritesStore
                         )
                     } label: {
-                        CityRowView(city: city)
+                        CityRowView(
+                            city: city,
+                            number: favoritesStore.favorites.firstIndex(where: { $0.id == city.id })! + 1
+                        )
                     }
                     .buttonStyle(.plain)
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
