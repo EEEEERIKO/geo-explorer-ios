@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "MtuFKdOArgbwkBu0L45J90XTW-RdCva7AlW4CT9F2J4EG_MUTa1lkrg0NTIuvXh7Ejh9XFFMVEdpxFXJilIKxmE-dLrcPKNCS2Q-P2HfHztnI7Kh17Qgoa29h503wUMR6Wsbdrsrspb_70HOmjsjcMKIsx9XagNshEfDydpR6je8cK7RXqsIM6YIjt9rcMKi.jpeg",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
